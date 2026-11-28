@@ -3,8 +3,8 @@ name: Scrape shops and events
 # NOTE: trigger config below
 on:
   schedule:
-    # 15:00 JST = 06:00 UTC, every day
-    - cron: '0 6 * * *'
+    # 14:47 JST = 05:47 UTC, every day（毎時0分は混んで遅れやすいので分をずらす）
+    - cron: '47 5 * * *'
   workflow_dispatch: {}
 
 permissions:
