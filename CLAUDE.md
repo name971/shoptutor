@@ -207,4 +207,5 @@ migrations/            # DB変更のSQL（Supabase MCPで適用済みのもの�
 - `proxy.ts`の対象：ページ表示だけ。API・静的ファイル・`/geo/`・`<Link>`の先読みでは動かさず、Supabaseのcookieがない未ログインは即通す
 - 画面でログイン中かを知るときは`getLocalUser(supabase)`（`lib/supabase.ts`。端末のセッションを読むだけで通信しない）。`auth.getUser()`は毎回Authサーバーへ問い合わせるので、サーバー側の認証（`requireAdmin`等）でだけ使う
 - 集計用に多くの行を読むAPIは`lib/fetchAllRows.ts`で全ページ読む（PostgRESTは1回1000行まで。閲覧数は店×日×時間帯で1行）
+- 取り込みのワークフロー（`scrape.yml`）は`concurrency`で同時に1つだけ動く（遅れた定時実行と手動実行が重なっても順番待ち）。データのコミットが先を越されたら、最新のmasterに今回のJSONを載せ直してpushする
 - 取り込み（`scripts/import.py`）の安全装置：今回の店舗数・イベント数が既存の半分未満なら何も書き換えずに異常終了する。イベントは新しい分を入れてから古い分を消す。週イベント数は今日〜6日後の7日間
